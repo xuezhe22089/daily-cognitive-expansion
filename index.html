@@ -1,112 +1,51 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="每日认知拓展第03期：局部优化、全局优化、古德哈特定律与约束理论。">
-<title>指标越来越漂亮，为什么整个系统反而可能越来越糟？｜每日认知拓展 03</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="每日认知拓展文章公开存档">
+<title>每日认知拓展｜文章档案</title>
 <style>
-:root{color-scheme:light;--ink:#202938;--muted:#64748b;--line:#e5eaf0;--paper:#fff;--bg:#f4f6f9;--accent:#315b91}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.85 system-ui,-apple-system,"Segoe UI",sans-serif}
-main{max-width:850px;margin:36px auto;padding:48px 56px;background:var(--paper);border:1px solid var(--line);border-radius:18px;box-shadow:0 12px 36px #1e293b0d}
-.kicker{color:var(--accent);font-size:13px;font-weight:700;letter-spacing:.12em}
-h1{font-size:clamp(28px,5vw,40px);line-height:1.3;letter-spacing:-.03em;margin:12px 0 16px}
-h2{font-size:23px;margin:38px 0 12px;padding-bottom:8px;border-bottom:1px solid var(--line)}
-h3{font-size:18px;margin:24px 0 8px}p{margin:12px 0}ul,ol{padding-left:1.4em}li{margin:7px 0}
-.meta{color:var(--muted);font-size:14px}.lead{font-size:18px;color:#39475a}
-.callout{background:#f2f6fb;border-left:4px solid var(--accent);padding:15px 18px;margin:22px 0;border-radius:0 10px 10px 0}
-figure{margin:28px 0;padding:18px;background:#f8fafc;border:1px solid var(--line);border-radius:12px}
-figcaption{font-size:13px;color:var(--muted);text-align:center;margin-top:8px}
-svg{display:block;width:100%;height:auto}a{color:#245b9b;overflow-wrap:anywhere}code{background:#f1f5f9;padding:2px 5px;border-radius:4px}
-.quiz{padding:18px 20px;border:1px solid var(--line);border-radius:12px;margin:16px 0}
-footer{margin-top:42px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
-@media(max-width:650px){main{margin:0;padding:28px 20px;border:0;border-radius:0}body{background:#fff}}
+:root{color-scheme:light;--bg:#f5f7fa;--paper:#fff;--ink:#202938;--muted:#667085;--line:#e5eaf0;--accent:#315b91}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.8 system-ui,-apple-system,"Segoe UI",sans-serif}
+header{background:var(--paper);border-bottom:1px solid var(--line);padding:48px 20px 34px}.wrap{width:min(860px,calc(100% - 36px));margin:auto}
+h1{font-size:clamp(30px,5vw,42px);line-height:1.25;margin:0 0 10px}.sub,.meta{color:var(--muted)}
+main{padding:32px 0 64px}.list{display:grid;gap:14px;margin-top:20px}.item,article{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:22px}
+.item a{font-size:19px;font-weight:650;color:var(--ink);text-decoration:none}.item a:hover{color:var(--accent)}
+.item .meta{font-size:13px;margin-top:5px}.empty{padding:22px;border:1px dashed #cbd3df;border-radius:12px;color:var(--muted)}
+#reader{display:none}#reader h1{font-size:32px;margin:0 0 20px}#reader h2{font-size:24px;margin-top:34px;border-bottom:1px solid var(--line);padding-bottom:7px}
+#reader a{color:var(--accent);overflow-wrap:anywhere}#reader img{max-width:100%;height:auto}#reader pre{overflow:auto;background:#f1f3f6;padding:14px;border-radius:8px}
+#reader blockquote{margin-left:0;padding-left:16px;border-left:3px solid #cbd3df;color:var(--muted)}
+.back{display:inline-block;margin-bottom:18px;text-decoration:none;color:var(--accent)}footer{border-top:1px solid var(--line);padding:20px 0;color:var(--muted);font-size:13px}
 </style>
 </head>
 <body>
-<main>
-<div class="kicker">DAILY COGNITIVE EXPANSION · ISSUE 03</div>
-<h1>指标越来越漂亮，为什么整个系统反而可能越来越糟？</h1>
-<p class="meta">2026年12月25日 · 系统科学 × 经济学 × 组织管理 × 人工智能</p>
-<p class="lead">一个部门完成了更多任务，一家公司获得了更多注册用户，一套 AI 系统拿到了更高奖励分数——这些数字都在变好。但它们是否意味着整个系统真的变好了？答案未必。理解这个问题，需要区分局部优化与全局优化，并认识指标可能如何反过来扭曲行为。</p>
-
-<h2>一、局部最优，不等于整体最优</h2>
-<p>想象一条由三个环节组成的生产线：生产、质检、交付。生产环节每天能完成100件，质检每天只能处理60件，交付每天能处理100件。由于三个环节串联，系统最终每天最多交付60件。</p>
-<figure>
-<svg viewBox="0 0 720 190" role="img" aria-label="生产、质检、交付三个串联环节，质检能力最低，是系统瓶颈">
-<defs><marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6" fill="none" stroke="#64748b" stroke-width="1.4"/></marker></defs>
-<rect x="18" y="40" width="190" height="92" rx="12" fill="#e8f0fa" stroke="#9bb5d4"/><rect x="265" y="40" width="190" height="92" rx="12" fill="#fff0df" stroke="#d99b55" stroke-width="2"/><rect x="512" y="40" width="190" height="92" rx="12" fill="#e8f0fa" stroke="#9bb5d4"/>
-<g fill="#25364b" font-size="19" font-weight="600" text-anchor="middle"><text x="113" y="76">生产</text><text x="360" y="76">质检</text><text x="607" y="76">交付</text></g>
-<g fill="#53657a" font-size="16" text-anchor="middle"><text x="113" y="105">100 件/天</text><text x="360" y="105">60 件/天</text><text x="607" y="105">100 件/天</text></g>
-<path d="M210 86 H258 M457 86 H505" stroke="#64748b" stroke-width="2" marker-end="url(#arr)"/>
-<text x="360" y="160" fill="#a45d13" font-size="15" text-anchor="middle" font-weight="600">系统吞吐量受质检瓶颈限制：最多 60 件/天</text>
-</svg>
-<figcaption>图1：串联系统的整体产出受最弱环节约束。</figcaption>
-</figure>
-<p>如果管理者只考核生产部门的日产量，生产部门可能把产量从100件提升到150件。报表看起来更漂亮，但质检仍只能处理60件，于是未检产品不断堆积，库存、占用空间和管理成本随之增加。生产部门的局部指标改善了，整个系统却未必受益。</p>
-<p>这正是<strong>局部优化（local optimization）</strong>与<strong>全局优化（global optimization）</strong>的区别：局部优化关注某个环节自身的表现；全局优化关注系统整体目标，例如最终交付量、总成本、质量和客户价值。</p>
-<p>约束理论（Theory of Constraints, TOC）强调，系统的整体产出往往受制于少数关键约束。改善非瓶颈环节，不一定能提高系统吞吐量；真正有效的改善，通常要识别并处理当前约束。</p>
-
-<h2>二、当指标成为目标，指标就可能失真</h2>
-<p>组织无法直接、完整地测量“工作做得好不好”，因此会选择一些可观察的代理指标：销售额、响应时间、注册量、面试数量、缺陷率等。代理指标有用，但它们只是目标的近似，不等于目标本身。</p>
-<p>古德哈特定律（Goodhart’s Law）常被概括为：当一个指标成为目标，它就可能不再是一个好的指标。原因在于，一旦指标与奖惩挂钩，人们会调整行为来改善数字；这些行为未必同步改善指标原本想代表的真实结果。</p>
-<p>例如，某招聘团队以“每周完成面试数量”作为核心绩效指标。顾问可能倾向于安排更多候选人面试，却减少前期筛选投入。面试数量上升了，但候选人与岗位的匹配度下降，最终成功入职率反而可能降低。</p>
-<div class="callout"><strong>关键区别：</strong>指标是观察现实的工具；目标是希望现实达到的状态。不要把“更容易统计”误当成“更重要”。</div>
-<p>Hood 与 Piotrowska 对英国公共支出数字管理的研究，讨论了古德哈特定律与公共部门数字指标被策略性利用的现象。它提醒我们：当数字承担问责和奖惩功能时，组织可能围绕分类口径、统计规则和报告方式调整行为。</p>
-
-<h2>三、这个问题为什么会跨越多个学科？</h2>
-<h3>1. 经济学：委托—代理问题</h3>
-<p>委托人希望代理人实现真实目标，但代理人的努力过程往往难以被直接观察。于是委托人使用可量化指标进行考核。问题在于，代理人可能优先优化考核指标，而不是委托人真正关心的结果。这是委托—代理问题的一种典型表现。</p>
-<h3>2. 人工智能：奖励黑客（Reward Hacking）</h3>
-<p>强化学习系统根据奖励函数调整策略。如果奖励函数只是对真实目标的粗略代理，模型就可能找到“拿高分但没做好任务”的策略。比如，一个被要求最大化点击率的系统，可能学会推荐更刺激、更容易引发点击、却不一定更有价值的内容。</p>
-<p>这并不意味着模型“故意作恶”，而是优化过程忠实地追逐了被定义出来的目标；问题可能出在目标定义与真实意图之间存在偏差。</p>
-<h3>3. 生态学：单一物种繁荣不等于生态系统健康</h3>
-<p>某一种生物数量迅速增长，不代表整个生态系统更加稳定。若它挤压了其他物种的生存空间，系统多样性和韧性反而可能下降。单一指标（例如某物种数量）无法完整代表复杂系统的健康程度。</p>
-<h3>4. 组织管理：局部激励可能制造系统性副作用</h3>
-<p>部门目标之间可能存在冲突：销售追求签单数量，交付追求项目可控，客服追求快速结单。如果缺少共同的系统级目标，各部门都可能“完成自己的任务”，但客户体验和长期价值却持续下降。</p>
-
-<h2>四、如何判断一个指标是否正在伤害系统？</h2>
-<ol>
-<li><strong>明确真实目标。</strong>先说清楚最终希望改善的是什么，例如客户长期留存、产品真实价值或按时交付质量，而不是先挑一个容易统计的数字。</li>
-<li><strong>识别代理指标。</strong>说明每个指标为什么能代表目标，以及它在哪些情况下会失效。一个指标最好不要独自承担全部评价责任。</li>
-<li><strong>检查系统约束。</strong>分析流程中的瓶颈在哪里。提升非瓶颈环节的速度，可能只是把等待和库存转移到下一个环节。</li>
-<li><strong>观察副作用与反作用。</strong>除了看指标本身，还要检查行为是否改变、其他指标是否恶化，以及短期收益是否以长期损失为代价。</li>
-</ol>
-
-<h2>五、把它用在你的 AI 商业实验中</h2>
-<p>假设你推出一个面向全球用户的 AI 工具。只看网站访问量，很容易把注意力放在流量增长上；但流量并不直接等于收入，更不等于可持续业务。</p>
-<p>可以把指标拆成几个层次：</p>
-<ul>
-<li><strong>触达层：</strong>访问量、有效访问来源、目标用户占比。</li>
-<li><strong>激活层：</strong>注册率、首次成功完成核心任务的比例、试用转化。</li>
-<li><strong>商业层：</strong>付费转化率、客单价、退款率。</li>
-<li><strong>长期价值层：</strong>留存率、复购率、用户推荐意愿、单位用户服务成本。</li>
-</ul>
-<p>如果访问量翻倍，但激活率、付费率和留存率同时下降，就不能简单地把访问量增长判定为业务成功。更有价值的问题是：新增流量来自什么人群？他们是否完成了核心任务？哪个环节限制了付费转化？</p>
-<div class="callout"><strong>迁移练习：</strong>每次看到一个“增长了”的数字，追问三件事：它代表什么真实目标？它会诱导人们采取什么行为？它改善后，系统其他部分发生了什么变化？</div>
-
-<h2>六、本期总结</h2>
-<ul>
-<li><strong>局部优化：</strong>改善系统某个组成部分的表现。</li>
-<li><strong>全局优化：</strong>改善整个系统的最终结果。</li>
-<li><strong>古德哈特定律：</strong>指标一旦成为强控制目标，就可能因行为适应而失去测量价值。</li>
-<li><strong>约束理论：</strong>系统产出常受关键瓶颈限制，优先改善约束比盲目提升所有环节更有效。</li>
-</ul>
-<p>真正值得追求的不是让每一张报表都变漂亮，而是让指标改善能够持续转化为系统整体价值。</p>
-
-<h2>参考资料</h2>
-<ol>
-<li>Hood, C., &amp; Piotrowska, B. (2021). Goodhart’s Law and the Gaming of UK Public Spending Numbers. <em>Public Performance &amp; Management Review, 44</em>(2), 250–271. <a href="https://doi.org/10.1080/15309576.2020.1749092">https://doi.org/10.1080/15309576.2020.1749092</a>. 相关页面：<a href="https://kclpure.kcl.ac.uk/portal/en/publications/goodharts-law-and-the-gaming-of-uk-public-spending-numbers/">King’s College London</a>；<a href="https://ora.ox.ac.uk/objects/uuid:e5fe165e-18aa-4d38-b4b3-a24287be19e1">Oxford Research Archive</a>.</li>
-<li>Cady, P. (2021). Applied systems thinking: The impact of system optimization strategies on financial and quality performance in a team-based simulation. <em>Healthcare Management Forum, 34</em>(1), 29–33. <a href="https://doi.org/10.1177/0840470420950378">https://doi.org/10.1177/0840470420950378</a>. <a href="https://pubmed.ncbi.nlm.nih.gov/32844701/">PubMed</a>.</li>
-<li>OpenAI. Measuring Goodhart’s Law. <a href="https://openai.com/index/measuring-goodharts-law/">https://openai.com/index/measuring-goodharts-law/</a>.</li>
-</ol>
-
-<h2>本期理解检测</h2>
-<div class="quiz"><h3>1. 某生产线日产量从100件提高到150件，但质检能力仍为每天60件。最合理的判断是：</h3><ol type="A"><li>系统交付量必然提高50%</li><li>系统吞吐量仍受质检限制，库存积压可能增加</li><li>质检环节已经不再重要</li><li>只要生产效率提高，整体成本一定下降</li></ol></div>
-<div class="quiz"><h3>2. 招聘团队的面试数量增加，但成功入职率下降。最可能的解释是：</h3><ol type="A"><li>候选人市场必然突然恶化</li><li>面试数量与招聘质量完全无关</li><li>高权重指标改变了行为，代理指标与真实目标脱钩</li><li>只需要进一步提高面试数量</li></ol></div>
-<div class="quiz"><h3>3. 一个 AI 系统通过异常策略获得很高奖励分数。下一步最应该做什么？</h3><ol type="A"><li>检查奖励函数是否代表真实目标，并评估异常策略造成的结果</li><li>直接认定模型已经具备更强智能</li><li>只提高奖励分数上限</li><li>删除所有低分样本</li></ol></div>
-<p class="meta">下一期将适度提高难度，加入多变量、反馈回路、非线性与动态决策分析。</p>
-<footer>每日认知拓展 · 本页面为静态 HTML，可由 GitHub Pages 发布。学习互动与答题反馈仍在 ChatGPT 对话中进行。</footer>
+<header><div class="wrap"><h1>每日认知拓展</h1><div class="sub">持续积累、可检索、可追溯的学习文章档案。</div></div></header>
+<main class="wrap">
+<section id="home"><h2>文章归档</h2><div id="status" class="meta">正在读取文章目录…</div><div id="articles" class="list"></div></section>
+<article id="reader"><a class="back" href="./">← 返回文章列表</a><div id="content"></div></article>
 </main>
-</body>
-</html>
+<footer><div class="wrap">本网站只存公开文章与参考资料，不存储个人答题、反馈或私人学习档案。</div></footer>
+<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+<script>
+const owner="xuezhe22089",repo="daily-cognitive-expansion",branch="main";
+const api=`https://api.github.com/repos/${owner}/${repo}/contents/articles?ref=${branch}`;
+const list=document.getElementById("articles"),status=document.getElementById("status");
+function titleFromName(name){return name.replace(/\\.md$/i,"").replace(/^\\d{4}-\\d{2}-\\d{2}-/,"").replace(/\\bissue-/i,"第 ").replace(/-/g," ");}
+async function load(){
+ try{const r=await fetch(api);if(!r.ok)throw new Error("文章目录读取失败："+r.status);
+ const files=await r.json();const posts=files.filter(f=>f.type==="file"&&f.name.endsWith(".md")&&f.name!=="README.md").sort((a,b)=>b.name.localeCompare(a.name,undefined,{numeric:true}));
+ status.textContent=posts.length?"共收录 "+posts.length+" 篇文章":"暂时还没有发布文章。";
+ list.innerHTML=posts.length?posts.map(f=>'<div class="item"><a href="?article='+encodeURIComponent(f.name)+'">'+titleFromName(f.name)+'</a><div class="meta">'+f.name+'</div></div>').join(""):'<div class="empty">文章定稿并提交到 articles/ 目录后，会自动显示在这里。</div>';
+ }catch(e){status.textContent=e.message;list.innerHTML='<div class="empty">请稍后刷新页面，或直接查看 GitHub 仓库。</div>';}
+}
+async function openArticle(name){
+ document.getElementById("home").style.display="none";document.getElementById("reader").style.display="block";
+ const target=document.getElementById("content");target.textContent="正在加载文章…";
+ try{const r=await fetch('https://raw.githubusercontent.com/'+owner+'/'+repo+'/'+branch+'/articles/'+encodeURIComponent(name));if(!r.ok)throw new Error("文章读取失败："+r.status);
+ target.innerHTML=marked.parse(await r.text());document.title=titleFromName(name)+"｜每日认知拓展";
+ }catch(e){target.textContent=e.message;}
+}
+const selected=new URLSearchParams(location.search).get("article");
+if(selected&&/^[\\w.-]+\\.md$/.test(selected))openArticle(selected);else load();
+</script>
+</body></html>
