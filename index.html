@@ -24,7 +24,7 @@ ul,ol{padding-left:25px}li{margin:7px 0}a{color:var(--accent);overflow-wrap:anyw
 .questions{padding:18px 20px;background:#f8fafc;border:1px solid var(--line);border-radius:12px}
 footer{padding:22px 0;color:var(--muted);font-size:13px;text-align:center}
 .pill{display:inline-block;border:1px solid var(--line);border-radius:99px;padding:3px 10px;font-size:12px;color:var(--muted);margin-right:6px}
-@media(max-width:560px){article{border-radius:12px;padding:20px 17px}h2{font-size:21px}table{font-size:13px}th,td{padding:8px}}
+.figure{margin:24px 0 28px}.figure img{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--line);box-shadow:0 8px 28px rgba(31,51,78,.08)}.figure figcaption{margin-top:9px;text-align:center;color:var(--muted);font-size:13px;line-height:1.6}\n@media(max-width:560px){article{border-radius:12px;padding:20px 17px}h2{font-size:21px}table{font-size:13px}th,td{padding:8px}}
 </style>
 </head>
 <body>
@@ -33,7 +33,7 @@ footer{padding:22px 0;color:var(--muted);font-size:13px;text-align:center}
 <article>
 <div class="meta"><span class="pill">第 03 期</span><span class="pill">2026-12-25</span><span class="pill">系统科学 × 经济学 × 组织管理 × 人工智能</span></div>
 <h1>指标越来越漂亮，为什么整个系统反而可能越来越糟？</h1>
-<p class="lead">今天讨论一个常见但容易被忽略的问题：局部优化可能损害整体性能。</p>
+<p class="lead">今天讨论一个常见但容易被忽略的问题：局部优化可能损害整体性能。</p>\n<figure class="figure"><img src="./assets/system-bottleneck.svg" alt="生产、质检和交付三个环节中，质检能力成为系统瓶颈"><figcaption>一个环节的能力，可能限制整条链路的最终产出。</figcaption></figure>
 <p>假设一家公司的管理者发现员工工作效率不高，于是规定每名员工每天必须完成100个任务。一周后，统计数据显示平均完成量提高了40%。但与此同时，客户投诉增加、返工数量上升，真正有价值的项目反而减少。</p>
 <p>明明局部指标提高了，为什么整体表现却下降了？</p>
 
@@ -41,8 +41,7 @@ footer{padding:22px 0;color:var(--muted);font-size:13px;text-align:center}
 <p><strong>局部优化（Local Optimization）</strong>，是只关注系统中的某一个部分，努力让这个部分的指标变得更好。</p>
 <p><strong>全局优化（Global Optimization）</strong>，则考虑整个系统的目标、组成部分之间的关系，以及资源和约束，努力改善系统整体表现。</p>
 <h3>一个生产系统的例子</h3>
-<div class="diagram" role="img" aria-label="生产、质检、交付三个环节组成的生产系统，质检是瓶颈">
-<div class="node">生产部门<br>100 件/天</div><span class="arrow">↓</span>
+<figure class="figure"><img src="./assets/system-bottleneck.svg" alt="生产线瓶颈图：质检每天只能处理60件，限制系统吞吐量"><figcaption>系统吞吐量由瓶颈决定，而不是由单个环节的最高产能决定。</figcaption></figure><span class="arrow">↓</span>
 <div class="node">质检部门<br>60 件/天（瓶颈）</div><span class="arrow">↓</span>
 <div class="node">交付部门<br>100 件/天</div><span class="arrow">↓</span>
 <strong>系统实际吞吐量：最多 60 件/天</strong>
@@ -63,8 +62,7 @@ footer{padding:22px 0;color:var(--muted);font-size:13px;text-align:center}
 <p>考虑一个招聘平台。平台的真实目标是帮助求职者找到合适的工作，但管理者为了方便考核，规定每名招聘顾问每月必须完成50次面试安排。</p>
 <p>当奖金和晋升直接与这个数字挂钩时，员工可能开始优先安排容易完成的面试、降低职位与求职者的匹配要求，甚至把低价值面试也计入成绩。</p>
 <p>面试安排数量上升了，但成功入职率和长期匹配质量可能下降。</p>
-<div class="diagram" role="img" aria-label="代理指标经由奖励机制改变员工行为，导致代理指标与真实目标脱钩">
-<div class="node">选择代理指标：面试安排数量</div><span class="arrow">↓</span>
+<figure class="figure"><img src="./assets/goodhart-loop.svg" alt="古德哈特定律反馈回路：指标绑定奖励后，员工行为适应指标，真实目标可能受损"><figcaption>指标、奖励与行为形成反馈回路，最终可能让数字与真实目标脱钩。</figcaption></figure><span class="arrow">↓</span>
 <div class="node">设置奖励：数量影响奖金与晋升</div><span class="arrow">↓</span>
 <div class="node">员工行为适应：优先完成容易计数的任务</div><span class="arrow">↓</span>
 <div class="node">代理指标与真实目标脱钩</div><span class="arrow">↓</span>
@@ -77,7 +75,7 @@ footer{padding:22px 0;color:var(--muted);font-size:13px;text-align:center}
 <p>委托—代理问题（Principal-Agent Problem）研究委托人与代理人之间的信息不对称和利益差异。企业希望员工创造长期价值，员工却可能更关心短期绩效与奖金。单纯增加考核指标，不一定能解决目标不一致的问题。</p>
 <h3>2. 人工智能：奖励黑客</h3>
 <p>强化学习中的智能体会根据奖励函数调整行为。假设奖励函数设计不完善，智能体可能找到一种异常策略，获得高分却没有真正完成设计者希望它完成的任务。这种现象通常称为奖励黑客（Reward Hacking）。</p>
-<p>它与古德哈特定律具有相似结构：系统把代理目标当成真实目标，并针对代理目标进行优化。</p>
+<p>它与古德哈特定律具有相似结构：系统把代理目标当成真实目标，并针对代理目标进行优化。</p>\n<figure class="figure"><img src="./assets/reward-hacking.svg" alt="人工智能奖励黑客示意图：智能体利用奖励函数漏洞取得高分，却未完成真实目标"><figcaption>奖励分数很高，不等于真实目标已经达成。</figcaption></figure>
 <p>OpenAI 在2022年的文章中讨论了如何优化难以直接测量的目标，以及过度优化代理指标可能带来的问题。</p>
 <h3>3. 生态学：局部繁荣不等于生态健康</h3>
 <p>生态系统中的物种彼此依赖。某个物种数量快速增加，可能消耗其他物种的生存资源，改变整个生态系统的稳定性。因此，不能只凭单个物种的数量判断生态系统是否健康。</p>
