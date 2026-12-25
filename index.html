@@ -44,7 +44,8 @@ footer{padding:22px 0;color:var(--muted);font-size:13px;text-align:center}
 <p><strong>局部优化（Local Optimization）</strong>，是只关注系统中的某一个部分，努力让这个部分的指标变得更好。</p>
 <p><strong>全局优化（Global Optimization）</strong>，则考虑整个系统的目标、组成部分之间的关系，以及资源和约束，努力改善系统整体表现。</p>
 <h3>一个生产系统的例子</h3>
-<figure class="figure"><img src="./assets/system-bottleneck.svg" alt="生产线瓶颈图：质检每天只能处理60件，限制系统吞吐量"><figcaption>系统吞吐量由瓶颈决定，而不是由单个环节的最高产能决定。</figcaption></figure><span class="arrow">↓</span>
+<figure class="figure"><img src="./assets/system-bottleneck.svg" alt="生产线瓶颈图：质检每天只能处理60件，限制系统吞吐量"><figcaption>系统吞吐量由瓶颈决定，而不是由单个环节的最高产能决定。</figcaption></figure>
+<div class="diagram"><span class="arrow">↓</span>
 <div class="node">质检部门<br>60 件/天（瓶颈）</div><span class="arrow">↓</span>
 <div class="node">交付部门<br>100 件/天</div><span class="arrow">↓</span>
 <strong>系统实际吞吐量：最多 60 件/天</strong>
@@ -65,7 +66,8 @@ footer{padding:22px 0;color:var(--muted);font-size:13px;text-align:center}
 <p>考虑一个招聘平台。平台的真实目标是帮助求职者找到合适的工作，但管理者为了方便考核，规定每名招聘顾问每月必须完成50次面试安排。</p>
 <p>当奖金和晋升直接与这个数字挂钩时，员工可能开始优先安排容易完成的面试、降低职位与求职者的匹配要求，甚至把低价值面试也计入成绩。</p>
 <p>面试安排数量上升了，但成功入职率和长期匹配质量可能下降。</p>
-<figure class="figure"><img src="./assets/goodhart-loop.svg" alt="古德哈特定律反馈回路：指标绑定奖励后，员工行为适应指标，真实目标可能受损"><figcaption>指标、奖励与行为形成反馈回路，最终可能让数字与真实目标脱钩。</figcaption></figure><span class="arrow">↓</span>
+<figure class="figure"><img src="./assets/goodhart-loop.svg" alt="古德哈特定律反馈回路：指标绑定奖励后，员工行为适应指标，真实目标可能受损"><figcaption>指标、奖励与行为形成反馈回路，最终可能让数字与真实目标脱钩。</figcaption></figure>
+<div class="diagram"><span class="arrow">↓</span>
 <div class="node">设置奖励：数量影响奖金与晋升</div><span class="arrow">↓</span>
 <div class="node">员工行为适应：优先完成容易计数的任务</div><span class="arrow">↓</span>
 <div class="node">代理指标与真实目标脱钩</div><span class="arrow">↓</span>
