@@ -25,7 +25,7 @@ main{padding:32px 0 64px}.list{display:grid;gap:14px;margin-top:20px}.item,artic
 <article id="reader"><a class="back" href="./">← 返回文章列表</a><div id="content"></div></article>
 </main>
 <footer><div class="wrap">本网站只存公开文章与参考资料，不存储个人答题、反馈或私人学习档案。</div></footer>
-<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/marked@15.0.7/marked.min.js" onerror="window.__markedLoadError=true"></script>
 <script>
 const owner="xuezhe22089",repo="daily-cognitive-expansion",branch="main";
 const api=`https://api.github.com/repos/${owner}/${repo}/contents/articles?ref=${branch}`;
@@ -38,12 +38,24 @@ async function load(){
  list.innerHTML=posts.length?posts.map(f=>'<div class="item"><a href="?article='+encodeURIComponent(f.name)+'">'+titleFromName(f.name)+'</a><div class="meta">'+f.name+'</div></div>').join(""):'<div class="empty">文章定稿并提交到 articles/ 目录后，会自动显示在这里。</div>';
  }catch(e){status.textContent=e.message;list.innerHTML='<div class="empty">请稍后刷新页面，或直接查看 GitHub 仓库。</div>';}
 }
+function escapeHtml(value){return value.replace(/[&<>"']/g,function(ch){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch];});}
 async function openArticle(name){
  document.getElementById("home").style.display="none";document.getElementById("reader").style.display="block";
  const target=document.getElementById("content");target.textContent="正在加载文章…";
- try{const r=await fetch('https://raw.githubusercontent.com/'+owner+'/'+repo+'/'+branch+'/articles/'+encodeURIComponent(name));if(!r.ok)throw new Error("文章读取失败："+r.status);
- target.innerHTML=marked.parse(await r.text());document.title=titleFromName(name)+"｜每日认知拓展";
- }catch(e){target.textContent=e.message;}
+ try{
+  const url='https://raw.githubusercontent.com/'+owner+'/'+repo+'/'+branch+'/articles/'+encodeURIComponent(name);
+  const r=await fetch(url,{cache:"no-store"});
+  if(!r.ok)throw new Error("文章读取失败（HTTP "+r.status+"）。请稍后刷新。");
+  const markdown=await r.text();
+  if(typeof marked!=="undefined"&&marked&&typeof marked.parse==="function"){
+   target.innerHTML=marked.parse(markdown);
+  }else{
+   target.innerHTML='<pre style="white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.8">'+escapeHtml(markdown)+'</pre><p class="meta">Markdown 排版组件暂时不可用，以上为原文内容。</p>';
+  }
+  document.title=titleFromName(name)+"｜每日认知拓展";
+ }catch(e){
+  target.textContent=(e&&e.message)?e.message:"文章加载失败。请检查网络后刷新。";
+ }
 }
 const selected=new URLSearchParams(location.search).get("article");
 if(selected&&/^[\w.-]+\.md$/.test(selected))openArticle(selected);else load();
