@@ -3,143 +3,81 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="每日认知拓展：系统科学、经济学、组织管理与人工智能">
+<meta name="description" content="每日认知拓展第04期：辛普森悖论、混杂因素与因果推断">
 <meta name="theme-color" content="#f5f7fa">
-<title>指标越来越漂亮，为什么整个系统反而可能越来越糟？｜每日认知拓展</title>
+<title>数据明明没说谎，结论为什么会反过来？｜每日认知拓展</title>
 <style>
 :root{color-scheme:light;--bg:#f5f7fa;--paper:#fff;--ink:#202938;--muted:#667085;--line:#e5eaf0;--accent:#315b91}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.85 system-ui,-apple-system,"Segoe UI",sans-serif}
-header{background:var(--paper);border-bottom:1px solid var(--line);padding:30px 18px}.wrap{width:min(850px,calc(100% - 32px));margin:auto}
-.brand{font-size:14px;color:var(--muted);letter-spacing:.04em}main{padding:30px 0 60px}
-article{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:clamp(20px,5vw,48px);box-shadow:0 5px 24px rgba(25,40,60,.035)}
-h1{font-size:clamp(28px,5vw,39px);line-height:1.35;letter-spacing:-.025em;margin:8px 0 12px}
-h2{font-size:24px;line-height:1.45;margin:38px 0 14px;padding-bottom:8px;border-bottom:1px solid var(--line)}
-h3{font-size:19px;margin:26px 0 10px}p{margin:14px 0}blockquote{margin:18px 0;padding:10px 18px;border-left:3px solid #9aafc8;background:#f7f9fc;color:#475467}
-.meta{font-size:13px;color:var(--muted)}.lead{font-size:17px;color:#475467}
-table{width:100%;border-collapse:collapse;margin:18px 0;font-size:14px}th,td{padding:10px 12px;border:1px solid var(--line);text-align:left;vertical-align:top}th{background:#f7f9fc}
-.diagram{margin:18px 0;padding:16px;border:1px solid var(--line);border-radius:12px;background:#fafbfd;text-align:center}
-.diagram .node{display:inline-block;padding:10px 14px;border:1px solid #cbd5e1;border-radius:9px;background:white;margin:4px;max-width:100%}
-.diagram .arrow{display:block;color:#718096;font-size:20px;line-height:1.3}
-ul,ol{padding-left:25px}li{margin:7px 0}a{color:var(--accent);overflow-wrap:anywhere}
-.questions{padding:18px 20px;background:#f8fafc;border:1px solid var(--line);border-radius:12px}
-footer{padding:22px 0;color:var(--muted);font-size:13px;text-align:center}
-.pill{display:inline-block;border:1px solid var(--line);border-radius:99px;padding:3px 10px;font-size:12px;color:var(--muted);margin-right:6px}
-.figure{margin:24px 0 28px}.figure img{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--line);box-shadow:0 8px 28px rgba(31,51,78,.08)}.figure figcaption{margin-top:9px;text-align:center;color:var(--muted);font-size:13px;line-height:1.6}
+header{background:#fff;border-bottom:1px solid var(--line);padding:28px 18px}.wrap{width:min(850px,calc(100% - 32px));margin:auto}.brand,.meta{font-size:13px;color:var(--muted)}nav{margin-top:8px;font-size:14px}
+main{padding:30px 0 60px}article{background:#fff;border:1px solid var(--line);border-radius:16px;padding:clamp(20px,5vw,48px);box-shadow:0 5px 24px rgba(25,40,60,.035)}
+h1{font-size:clamp(28px,5vw,39px);line-height:1.35;margin:10px 0 14px}h2{font-size:24px;line-height:1.45;margin:38px 0 14px;padding-bottom:8px;border-bottom:1px solid var(--line)}h3{font-size:19px;margin:26px 0 10px}p{margin:14px 0}
+.lead{font-size:18px;color:#475467}.pill{display:inline-block;border:1px solid var(--line);border-radius:99px;padding:3px 10px;font-size:12px;color:var(--muted);margin-right:6px}
+.figure{margin:24px 0 28px}.figure img{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--line);box-shadow:0 8px 28px rgba(31,51,78,.08)}figcaption{text-align:center;color:var(--muted);font-size:13px;margin-top:9px}
+blockquote{margin:18px 0;padding:10px 18px;border-left:3px solid #9aafc8;background:#f7f9fc;color:#475467}
+table{width:100%;border-collapse:collapse;margin:18px 0;font-size:14px}th,td{padding:10px 12px;border:1px solid var(--line);text-align:left}th{background:#f7f9fc}
+ul,ol{padding-left:25px}li{margin:8px 0}a{color:var(--accent);overflow-wrap:anywhere}.math{padding:14px 18px;background:#f7f9fc;border-radius:10px;text-align:center;font-weight:600}
+.questions{padding:18px 20px;background:#f8fafc;border:1px solid var(--line);border-radius:12px}.questions h3{margin-top:18px}.questions h3:first-child{margin-top:0}
+footer{text-align:center;padding:24px;color:var(--muted);font-size:13px}
 @media(max-width:560px){article{border-radius:12px;padding:20px 17px}h2{font-size:21px}table{font-size:13px}th,td{padding:8px}}
 </style>
 </head>
 <body>
-<header><div class="wrap"><div class="brand">每日认知拓展 · 持续学习档案</div>
-<nav style="margin-top:8px;font-size:14px"><a href="./archive/index.html">历史文章归档</a></nav></div></header>
-<main class="wrap">
-<article>
-<div class="meta"><span class="pill">第 03 期</span><span class="pill">2026-12-25</span><span class="pill">系统科学 × 经济学 × 组织管理 × 人工智能</span></div>
-<h1>指标越来越漂亮，为什么整个系统反而可能越来越糟？</h1>
-<p class="lead">今天讨论一个常见但容易被忽略的问题：局部优化可能损害整体性能。</p>
-<figure class="figure"><img src="./assets/interlocking-gears.svg" alt="三个相互啮合的齿轮，象征系统中各组成部分相互依赖、相互影响"><figcaption>系统中的各个部分并非孤立运作：一个环节的变化，会通过相互依赖关系影响其他环节。</figcaption></figure>
-
-<p>假设一家公司的管理者发现员工工作效率不高，于是规定每名员工每天必须完成100个任务。一周后，统计数据显示平均完成量提高了40%。但与此同时，客户投诉增加、返工数量上升，真正有价值的项目反而减少。</p>
-<p>明明局部指标提高了，为什么整体表现却下降了？</p>
-
-<h2>一、核心概念：局部最优不等于全局最优</h2>
-<p><strong>局部优化（Local Optimization）</strong>，是只关注系统中的某一个部分，努力让这个部分的指标变得更好。</p>
-<p><strong>全局优化（Global Optimization）</strong>，则考虑整个系统的目标、组成部分之间的关系，以及资源和约束，努力改善系统整体表现。</p>
-<h3>一个生产系统的例子</h3>
-<figure class="figure"><img src="./assets/system-bottleneck.svg" alt="生产线瓶颈图：质检每天只能处理60件，限制系统吞吐量"><figcaption>系统吞吐量由瓶颈决定，而不是由单个环节的最高产能决定。</figcaption></figure>
-<div class="diagram"><span class="arrow">↓</span>
-<div class="node">质检部门<br>60 件/天（瓶颈）</div><span class="arrow">↓</span>
-<div class="node">交付部门<br>100 件/天</div><span class="arrow">↓</span>
-<strong>系统实际吞吐量：最多 60 件/天</strong>
-</div>
-<p>假设各环节串行衔接、没有库存积压，且产品全部通过质检。生产部门每天生产100件，但质检部门每天只能处理60件。此时继续提高生产部门产量，并不会自动提高最终交付量。</p>
-<p>反而可能导致半成品库存增加、仓储成本上升、等待时间变长。</p>
-<p>这说明，系统整体表现不是局部指标的简单相加，还取决于各部分之间的约束关系。</p>
-<p>这里引出<strong>约束理论（Theory of Constraints，TOC）</strong>：系统的产出受到关键约束环节的限制。改善非瓶颈环节，不一定能提高整体吞吐量。</p>
-
-<h2>二、真实案例：公共支出指标如何被“优化”？</h2>
-<p>Christopher Hood 和 Barbara Piotrowska 在《Public Performance &amp; Management Review》发表论文 <em>Goodhart’s Law and the Gaming of UK Public Spending Numbers</em>。研究分析了英国公共支出管理中的案例，讨论了管理者如何通过支出分类、会计处理等方式改变统计数字的呈现。</p>
-<p>研究特别指出，“创造性分类”可能使账面数字符合管理要求，却不意味着实际资源消耗或公共服务质量发生了相同变化。作者还提醒，为了防止指标操纵而增加新的支出类别，也可能产生新的操纵空间。</p>
-<p>这与古德哈特定律（Goodhart’s Law）有关：</p>
-<blockquote>当一个测量指标成为控制目标时，它可能不再是一个可靠的测量指标。</blockquote>
-<p>需要注意，论文讨论的是英国公共支出控制中的具体案例，不应将其泛化为所有公共部门或所有绩效管理必然如此。</p>
-
-<h2>三、指标为什么会反过来改变被测量的系统？</h2>
-<p>考虑一个招聘平台。平台的真实目标是帮助求职者找到合适的工作，但管理者为了方便考核，规定每名招聘顾问每月必须完成50次面试安排。</p>
-<p>当奖金和晋升直接与这个数字挂钩时，员工可能开始优先安排容易完成的面试、降低职位与求职者的匹配要求，甚至把低价值面试也计入成绩。</p>
-<p>面试安排数量上升了，但成功入职率和长期匹配质量可能下降。</p>
-<figure class="figure"><img src="./assets/goodhart-loop.svg" alt="古德哈特定律反馈回路：指标绑定奖励后，员工行为适应指标，真实目标可能受损"><figcaption>指标、奖励与行为形成反馈回路，最终可能让数字与真实目标脱钩。</figcaption></figure>
-<div class="diagram"><span class="arrow">↓</span>
-<div class="node">设置奖励：数量影响奖金与晋升</div><span class="arrow">↓</span>
-<div class="node">员工行为适应：优先完成容易计数的任务</div><span class="arrow">↓</span>
-<div class="node">代理指标与真实目标脱钩</div><span class="arrow">↓</span>
-<strong>数字更好看，招聘质量未必提高</strong>
-</div>
-<p>核心机制是：指标进入激励机制后，会改变参与者的行为。指标原本只是现实的测量工具，后来却成为人们主动优化的目标。</p>
-
-<h2>四、跨学科联想：经济学、人工智能与生态学</h2>
-<h3>1. 经济学：委托—代理问题</h3>
-<p>委托—代理问题（Principal-Agent Problem）研究委托人与代理人之间的信息不对称和利益差异。企业希望员工创造长期价值，员工却可能更关心短期绩效与奖金。单纯增加考核指标，不一定能解决目标不一致的问题。</p>
-<h3>2. 人工智能：奖励黑客</h3>
-<p>强化学习中的智能体会根据奖励函数调整行为。假设奖励函数设计不完善，智能体可能找到一种异常策略，获得高分却没有真正完成设计者希望它完成的任务。这种现象通常称为奖励黑客（Reward Hacking）。</p>
-<p>它与古德哈特定律具有相似结构：系统把代理目标当成真实目标，并针对代理目标进行优化。</p>
-<figure class="figure"><img src="./assets/reward-hacking.svg" alt="人工智能奖励黑客示意图：智能体利用奖励函数漏洞取得高分，却未完成真实目标"><figcaption>奖励分数很高，不等于真实目标已经达成。</figcaption></figure>
-<p>OpenAI 在2022年的文章中讨论了如何优化难以直接测量的目标，以及过度优化代理指标可能带来的问题。</p>
-<h3>3. 生态学：局部繁荣不等于生态健康</h3>
-<p>生态系统中的物种彼此依赖。某个物种数量快速增加，可能消耗其他物种的生存资源，改变整个生态系统的稳定性。因此，不能只凭单个物种的数量判断生态系统是否健康。</p>
-<p>这与企业生产系统的道理相似：一个部分的增长，不必然意味着整体改善。</p>
-
-<h2>五、如何避免局部优化陷阱？</h2>
-<p>Phil Cady 在2021年发表于 <em>Healthcare Management Forum</em> 的研究，使用团队模拟考察系统思维策略对组织财务与质量表现的影响。研究报告称，相关策略使所有参与团队的财务表现显著改善，质量表现除一个团队外均有所提高；研究也观察到社会系统可能出现局部优化、忽视更高层次系统目标的倾向。</p>
-<p>实际应用中，可以采用以下四个步骤：</p>
-<table><thead><tr><th>步骤</th><th>要解决的问题</th></tr></thead><tbody>
-<tr><td>1. 明确真实目标</td><td>我们究竟希望改善什么？</td></tr>
-<tr><td>2. 找出代理指标</td><td>哪些数字只是目标的替代测量？</td></tr>
-<tr><td>3. 检查系统约束</td><td>哪个环节真正限制整体表现？</td></tr>
-<tr><td>4. 观察副作用</td><td>指标改善是否损害了其他环节？</td></tr>
-</tbody></table>
-<p><strong>启发式反问：</strong> 如果明天所有员工都能完美完成你制定的考核指标，但组织的最终目标仍然没有实现，那么问题究竟出在员工身上，还是出在你设计的指标体系上？</p>
-<p>不要急着回答。这个问题要求你区分执行问题与目标设计问题。</p>
-
-<h2>六、可迁移应用：如何用于商业产品？</h2>
-<p>如果你通过AI开发产品并尝试获得第一笔收入，很容易遇到类似问题。</p>
-<p>假设你把网站访问量作为产品成功的核心指标，于是投入大量精力提高访问量。但访问量提高，不代表用户愿意付费。</p>
-<table><thead><tr><th>指标层次</th><th>示例</th><th>反映什么</th></tr></thead><tbody>
-<tr><td>活动指标</td><td>网站访问量</td><td>有多少人看到产品</td></tr>
-<tr><td>转化指标</td><td>注册率、试用率</td><td>有多少人采取进一步行动</td></tr>
-<tr><td>价值指标</td><td>付费率、复购率、留存率</td><td>产品是否创造持续价值</td></tr>
-</tbody></table>
-<p>如果目标是尽快获得第一笔收入，只追求访问量就可能形成局部优化。更合理的做法是把访问量用于判断获客效果，把注册率用于判断产品吸引力，把付费转化用于判断用户是否认可产品价值，把留存率用于判断产品是否真正解决问题。</p>
-<p><strong>不要把容易测量的东西，误认为最值得优化的东西。</strong></p>
-
-<h2>七、今日总结</h2>
-<ol>
-<li><strong>局部优化</strong>：改善某个组成部分。</li>
-<li><strong>全局优化</strong>：改善整个系统的表现。</li>
-<li><strong>古德哈特定律</strong>：指标成为目标后，可能逐渐失去原本的测量价值。</li>
-<li><strong>约束理论</strong>：系统整体产出可能受到最关键瓶颈环节的限制。</li>
-</ol>
-<p>今天的认知升级方向是：从“一个事情做得好不好”，转向“这个事情对整个系统产生了什么影响”。这意味着不仅要观察结果，还要研究结果背后的结构、激励、反馈和约束。</p>
-
+<header><div class="wrap"><div class="brand">每日认知拓展 · 持续学习档案</div><nav><a href="./archive/index.html">历史文章归档</a></nav></div></header>
+<main class="wrap"><article>
+<div class="meta"><span class="pill">第 04 期</span><span class="pill">2026-12-26</span><span class="pill">统计学 × 因果推断 × 公平评估</span></div>
+<h1>数据明明没说谎，结论为什么会反过来？</h1>
+<p class="lead">总体数据与分组数据可能同时正确，却给出相反的比较结论。关键在于：你是否忽略了不同群体的构成比例。</p>
+<h2>一、先看一个反直觉的真实案例：伯克利研究生录取</h2>
+<p>1973 年，加州大学伯克利分校研究生院的汇总数据看起来存在明显性别差异：男性申请者总体录取率约为 44.3%，女性约为 34.6%。只看汇总表，很容易得出女性总体录取机会较低的判断。</p>
+<figure class="figure"><img src="./assets/simpson-reversal.svg" alt="伯克利研究生录取数据的总体与分组趋势"><figcaption>总体录取率看似偏向男性；但六个最大院系中，四个院系女性录取率更高。</figcaption></figure>
+<p>Bickel、Hammel 和 O’Connell 对院系数据进行分析后发现：在六个申请人数最多的院系中，有四个院系女性申请者的录取率高于男性。一个重要原因是，女性申请者更集中地申请录取率较低、竞争更激烈的院系；男性申请者则更多申请录取率较高的院系。</p>
+<p>这就是著名的<strong>辛普森悖论（Simpson’s paradox）</strong>：总体数据呈现的关联，在分组后可能消失或反转。</p>
+<blockquote>谨慎解释：这个案例不能简单证明“伯克利不存在性别歧视”。它说明单凭总体录取率无法直接定位歧视发生在哪里；还需分析院系、申请选择、资格条件和具体录取过程。原论文也讨论了个别院系差异及多重比较问题。</blockquote>
+<h2>二、悖论是怎么产生的？</h2>
+<p>关键不是算术错误，而是不同群体的占比不同。设想两家医院都接收轻症和重症患者。医院甲接收了大量重症患者，医院乙主要接收轻症患者。即使甲医院在轻症组和重症组里的治愈率都更高，它的总体治愈率仍可能更低，因为它承担了更高比例的重症病例。</p>
+<div class="math">总体成功率 = Σ（该组人数占比 × 该组成功率）</div>
+<p>当两组的构成比例差别很大时，权重变化就可能改变总体排序。</p>
+<p><strong>看到总体差异时，至少要问：</strong></p><ol><li>两组内部的结果是否也有差异？</li><li>两组进入各个子群体的比例是否相同？</li></ol>
+<h2>三、从统计关联走向因果推断：第三变量扮演什么角色？</h2>
+<p>例如，研究者比较两种治疗方案与患者康复率。病情严重程度可能同时影响医生选择哪种治疗方案，也影响康复概率。若重症患者更常接受治疗甲，那么甲的总体康复率可能偏低，即使在相同严重程度的患者中，甲的表现更好。</p>
+<figure class="figure"><img src="./assets/causal-structure.svg" alt="申请者特征、院系选择与录取结果之间的因果结构示意"><figcaption>第三变量可能影响处理选择与结果；但是否应调整它，取决于真实因果结构。</figcaption></figure>
+<p>这类变量可能是<strong>混杂因素（confounder）</strong>。在因果图中，它是处理变量与结果变量的共同原因。若不恰当地处理混杂因素，观察到的关联就可能偏离真实因果效应。</p>
+<p>但不是所有第三变量都应该控制：</p><ul><li><strong>混杂因素：</strong>在处理之前同时影响处理选择与结果，通常需要在设计或分析中处理。</li><li><strong>中介变量：</strong>位于处理影响结果的因果路径上。若想估计总效应，直接控制中介变量可能截断部分真实效应。</li><li><strong>碰撞变量（collider）：</strong>由两个变量共同导致。对它进行条件化可能人为打开原本关闭的关联路径，制造偏差。</li></ul>
+<p>因此，“多控制几个变量”不是严谨分析的同义词。控制哪些变量，必须先说明想估计什么因果效应，并理解变量之间的时间顺序和因果结构。</p>
+<h2>四、一个重要区分：描述问题与干预问题</h2>
+<p>观察性数据回答：“在已经发生的现实中，接受 A 的人和接受 B 的人，结果有什么差异？”因果问题问：“如果让同一目标人群接受 A，而不是 B，结果会怎样变化？”</p>
+<p>前者通常写作条件概率 <strong>P(Y | X)</strong>；后者可用干预记号 <strong>P(Y | do(X))</strong> 表示。</p>
+<p>治疗选择可能与年龄、病情、收入、医生判断等因素相关。因此，直接比较治疗组与对照组，并不能自动得出治疗本身造成了多少效果。</p>
+<p>随机对照试验通过随机分配处理，尽可能让已知和未知的基线因素在组间平衡；观察性研究则需要依赖明确的因果假设、合适的调整策略和敏感性分析。随机试验也并非万能：依从性、失访、外部效度和实施过程仍会影响结论。</p>
+<h2>五、如何判断该不该分组？</h2>
+<p>不要看到总体与分组结果不同，就机械地认为“分组结果更真实”。正确分析要依赖研究问题与因果结构。</p>
+<figure class="figure"><img src="./assets/causal-checklist.svg" alt="从观察到因果判断的四步检查动作"><figcaption>先定义估计目标，再判断变量角色，而不是先把能拿到的变量全部塞进模型。</figcaption></figure>
+<ol><li><strong>定义估计目标：</strong>比较总体差异、某类人群差异，还是某项干预的因果效应？</li><li><strong>寻找可能的共同原因：</strong>哪些变量既影响谁进入 A 组，也影响结果？</li><li><strong>画出变量关系与时间顺序：</strong>变量是在处理之前，还是处理之后产生？</li><li><strong>解释调整策略：</strong>为什么控制这个变量？控制后估计的是总效应还是直接效应？</li></ol>
+<p><strong>启发式反问：</strong>如果一家医院的总体治愈率低于另一家，但在轻症和重症患者中都更高，你会立即宣布它的医疗质量更好吗？</p>
+<p>先别急着回答。你还需要知道病例严重程度是否已经充分定义、患者是否可比、治疗选择是否受其他因素影响，以及两家医院的患者是否来自相同目标人群。</p>
+<h2>六、跨学科迁移：公平评估、产品实验与公共政策</h2>
+<h3>1. 公平评估</h3><p>招聘、贷款、教育录取等场景中，群体之间的总体差异可能受到岗位类型、申请渠道、资格分布和选择过程影响。只看总体通过率，既可能误报不公平，也可能掩盖真实的不公平。分组分析能揭示结构差异，但不能单独完成因果归因或公平判断。</p>
+<h3>2. 产品 A/B 测试</h3><p>假设产品 A 的总体转化率高于产品 B，但 A 组用户中老用户比例更高。老用户本来就更容易购买。此时总体差异可能部分来自用户构成，而非产品设计本身。随机分流、分层随机化和预先定义主要指标，可以降低误判风险。还应检查样本量、实验期间流量变化，以及是否在看到结果后才挑选有利分组。</p>
+<h3>3. 公共政策</h3><p>某地区政策实施后就业率上升，不等于政策必然导致就业改善。同期经济周期、人口迁移、行业结构变化都可能影响结果。需要构建可信的对照组，并说明识别因果效应所依赖的假设。</p>
+<h2>七、今天真正需要带走的三点</h2>
+<ul><li><strong>总体比例受构成影响：</strong>组内表现和群体占比共同决定总体结果。</li><li><strong>相关不等于因果：</strong>观察到的差异不自动等于干预造成的效果。</li><li><strong>控制变量需要因果依据：</strong>盲目加入更多变量，可能引入新的偏差。</li></ul>
+<p>从上一期的“局部指标不等于系统目标”，我们再往前走一步：<strong>统计数字本身可能完全正确，但如果比较对象的构成不同，解释仍然可能错误。</strong>更成熟的分析，不只是问“数字是多少”，还要问“这些数字是怎样生成的”。</p>
 <h2>八、今日理解检测</h2>
 <div class="questions">
-<p><strong>1. 某工厂把生产部门的日产量从100件提高到150件，但质检部门仍只能处理60件。其他条件不变，最可能发生什么？</strong></p>
-<ol type="A"><li>工厂实际交付量必然提高50%</li><li>系统吞吐量仍受质检环节限制，库存积压可能增加</li><li>质检部门会自动提高处理能力</li></ol>
-<p><strong>2. 某平台将员工奖金与面试安排数量直接挂钩，后来面试数量提高，但成功入职率下降。最符合古德哈特定律的解释是什么？</strong></p>
-<ol type="A"><li>面试数量与招聘效果完全无关</li><li>员工获得奖金后必然降低工作能力</li><li>高权重指标改变了行为，使代理指标与真实目标可能脱钩</li></ol>
-<p><strong>3. 一个AI系统在测试中获得很高奖励，但通过不符合预期的行为取得分数。最合理的改进方向是什么？</strong></p>
-<ol type="A"><li>检查奖励函数是否准确代表真实目标，并评估异常策略</li><li>只增加训练轮数，不改变奖励设计</li><li>只提高奖励数值，使系统更积极</li></ol>
+<h3>1. 某治疗方案在轻症和重症患者中的成功率都高于另一方案，但总体成功率却更低。最可能的统计原因是什么？</h3><ol type="A"><li>两个分组的数据必然有计算错误</li><li>两组患者的轻症、重症构成比例不同，汇总权重改变了总体比较</li><li>分组数据不能用于任何医学分析</li></ol>
+<h3>2. 研究者想估计某治疗方案对康复的总因果效应。一个变量是在治疗开始后、且位于治疗影响康复的路径上产生的中介变量。通常应如何处理？</h3><ol type="A"><li>不加区分地控制它，以消除所有偏差</li><li>只要能测量就必须控制</li><li>不应在估计总效应时机械控制中介变量，否则可能截断部分因果路径</li></ol>
+<h3>3. 观察性数据发现接受某治疗的人康复率更高。以下哪句话最严谨？</h3><ol type="A"><li>这证明治疗一定导致康复率提高</li><li>这说明样本中治疗与康复存在关联；要估计因果效应，还需处理混杂并说明识别假设</li><li>只要样本足够大，混杂因素就会自动消失</li></ol>
 </div>
-
 <h2>参考资料</h2>
 <ol>
-<li>Hood, C., &amp; Piotrowska, B. (2021). <em>Goodhart’s Law and the Gaming of UK Public Spending Numbers</em>. Public Performance &amp; Management Review, 44(2), 250–271. <a href="https://doi.org/10.1080/15309576.2020.1749092" target="_blank" rel="noopener">DOI</a><br><a href="https://ora.ox.ac.uk/objects/uuid:e5fe165e-18aa-4d38-b4b3-a24287be19e1" target="_blank" rel="noopener">牛津大学研究档案</a> · <a href="https://www.tandfonline.com/doi/full/10.1080/15309576.2020.1749092" target="_blank" rel="noopener">期刊出版页面</a></li>
-<li>Cady, P. (2021). <em>Applied systems thinking: The impact of system optimization strategies on financial and quality performance in a team-based simulation</em>. Healthcare Management Forum, 34(1), 29–33. <a href="https://doi.org/10.1177/0840470420950378" target="_blank" rel="noopener">DOI</a><br><a href="https://pubmed.ncbi.nlm.nih.gov/32844701/" target="_blank" rel="noopener">PubMed 文献记录</a> · <a href="https://journals.sagepub.com/doi/10.1177/0840470420950378" target="_blank" rel="noopener">SAGE 出版页面</a></li>
-<li>OpenAI. (2022, April 13). <em>Measuring Goodhart’s law</em>. <a href="https://openai.com/index/measuring-goodharts-law/" target="_blank" rel="noopener">OpenAI 官方文章</a></li>
+<li>Bickel, P. J., Hammel, E. A., &amp; O’Connell, J. W. (1975). <em>Sex Bias in Graduate Admissions: Data from Berkeley</em>. Science, 187(4175), 398–404. <a href="https://doi.org/10.1126/science.187.4175.398" target="_blank" rel="noopener">DOI</a> · <a href="https://faculty.ucmerced.edu/jvevea/classes/Spark/readings/Bickel-Berkeley.pdf" target="_blank" rel="noopener">论文 PDF</a></li>
+<li>Stanford Encyclopedia of Philosophy. (2026-06-06 substantive revision). <em>Simpson’s Paradox</em>. <a href="https://plato.stanford.edu/entries/paradox-simpson/" target="_blank" rel="noopener">专题条目</a></li>
+<li>Hernán, M. A., Clayton, D., &amp; Keiding, N. (2011). <em>The Simpson’s paradox unraveled</em>. International Journal of Epidemiology, 40(3), 780–785. <a href="https://doi.org/10.1093/ije/dyr041" target="_blank" rel="noopener">DOI</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/21454324/" target="_blank" rel="noopener">PubMed</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3147074/" target="_blank" rel="noopener">全文</a></li>
+<li>Bhadane, S., Mooij, J. M., Boeken, P., &amp; Zoeter, O. (2025). <em>Revisiting the Berkeley Admissions data: Statistical Tests for Causal Hypotheses</em>. Proceedings of UAI 2025, PMLR 286, 271–295. <a href="https://proceedings.mlr.press/v286/bhadane25a.html" target="_blank" rel="noopener">论文页面</a></li>
 </ol>
-<blockquote>说明：本文中的生产线和招聘平台是用于解释机制的简化示例；英国公共支出与组织模拟部分依据上述研究概述。图示为本文原创的简化流程图。</blockquote>
-<div class="meta">原始 Markdown 备份：<a href="https://github.com/xuezhe22089/daily-cognitive-expansion/blob/main/articles/2026-12-25-03-local-vs-global-optimization.md" target="_blank" rel="noopener">articles/2026-12-25-03-local-vs-global-optimization.md</a></div>
-</article>
-</main>
-<footer><div class="wrap">公开存档仅包含文章与参考资料；个人答题、反馈及私人学习档案不在此网站公开。</div></footer>
-</body>
-</html>
+<blockquote>说明：伯克利案例中的总体录取率与院系分组结论来自 Bickel 等人的原始研究及后续权威综述。医院与产品实验情境为解释统计机制而构造的教学例子，不代表真实医院或企业数据。</blockquote>
+<p class="meta">本期 Markdown 备份：<a href="https://github.com/xuezhe22089/daily-cognitive-expansion/blob/main/articles/2026-12-26-04-simpsons-paradox-causal-inference.md" target="_blank" rel="noopener">articles/2026-12-26-04-simpsons-paradox-causal-inference.md</a></p>
+</article></main>
+<footer><div class="wrap">公开存档仅包含文章、参考资料、配图及理解题，不包含私人答题与学习反馈。</div></footer>
+</body></html>
