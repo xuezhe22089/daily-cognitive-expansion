@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="每日认知拓展第04期：辛普森悖论、混杂因素与因果推断">
+<meta name="theme-color" content="#f5f7fa">
+<title>数据明明没说谎，结论为什么会反过来？｜每日认知拓展</title>
+<style>
+:root{color-scheme:light;--bg:#f5f7fa;--paper:#fff;--ink:#202938;--muted:#667085;--line:#e5eaf0;--accent:#315b91}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.85 system-ui,-apple-system,"Segoe UI",sans-serif}
+header{background:#fff;border-bottom:1px solid var(--line);padding:28px 18px}.wrap{width:min(850px,calc(100% - 32px));margin:auto}.brand,.meta{font-size:13px;color:var(--muted)}nav{margin-top:8px;font-size:14px}
+main{padding:30px 0 60px}article{background:#fff;border:1px solid var(--line);border-radius:16px;padding:clamp(20px,5vw,48px);box-shadow:0 5px 24px rgba(25,40,60,.035)}
+h1{font-size:clamp(28px,5vw,39px);line-height:1.35;margin:10px 0 14px}h2{font-size:24px;line-height:1.45;margin:38px 0 14px;padding-bottom:8px;border-bottom:1px solid var(--line)}h3{font-size:19px;margin:26px 0 10px}p{margin:14px 0}
+.lead{font-size:18px;color:#475467}.pill{display:inline-block;border:1px solid var(--line);border-radius:99px;padding:3px 10px;font-size:12px;color:var(--muted);margin-right:6px}
+.figure{margin:24px 0 28px}.figure img{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--line);box-shadow:0 8px 28px rgba(31,51,78,.08)}figcaption{text-align:center;color:var(--muted);font-size:13px;margin-top:9px}
+blockquote{margin:18px 0;padding:10px 18px;border-left:3px solid #9aafc8;background:#f7f9fc;color:#475467}
+table{width:100%;border-collapse:collapse;margin:18px 0;font-size:14px}th,td{padding:10px 12px;border:1px solid var(--line);text-align:left}th{background:#f7f9fc}
+ul,ol{padding-left:25px}li{margin:8px 0}a{color:var(--accent);overflow-wrap:anywhere}.math{padding:14px 18px;background:#f7f9fc;border-radius:10px;text-align:center;font-weight:600}
+.questions{padding:18px 20px;background:#f8fafc;border:1px solid var(--line);border-radius:12px}.questions h3{margin-top:18px}.questions h3:first-child{margin-top:0}
+footer{text-align:center;padding:24px;color:var(--muted);font-size:13px}
+@media(max-width:560px){article{border-radius:12px;padding:20px 17px}h2{font-size:21px}table{font-size:13px}th,td{padding:8px}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><div class="brand">每日认知拓展 · 持续学习档案</div><nav><a href="./archive/index.html">历史文章归档</a></nav></div></header>
+<main class="wrap"><article>
+<div class="meta"><span class="pill">第 04 期</span><span class="pill">2026-12-26</span><span class="pill">统计学 × 因果推断 × 公平评估</span></div>
+<h1>数据明明没说谎，结论为什么会反过来？</h1>
+<p class="lead">总体数据与分组数据可能同时正确，却给出相反的比较结论。关键在于：你是否忽略了不同群体的构成比例。</p>
+<h2>一、先看一个反直觉的真实案例：伯克利研究生录取</h2>
+<p>1973 年，加州大学伯克利分校研究生院的汇总数据看起来存在明显性别差异：男性申请者总体录取率约为 44.3%，女性约为 34.6%。只看汇总表，很容易得出女性总体录取机会较低的判断。</p>
+<figure class="figure"><img src="./assets/simpson-reversal.svg" alt="伯克利研究生录取数据的总体与分组趋势"><figcaption>总体录取率看似偏向男性；但六个最大院系中，四个院系女性录取率更高。</figcaption></figure>
+<p>Bickel、Hammel 和 O’Connell 对院系数据进行分析后发现：在六个申请人数最多的院系中，有四个院系女性申请者的录取率高于男性。一个重要原因是，女性申请者更集中地申请录取率较低、竞争更激烈的院系；男性申请者则更多申请录取率较高的院系。</p>
+<p>这就是著名的<strong>辛普森悖论（Simpson’s paradox）</strong>：总体数据呈现的关联，在分组后可能消失或反转。</p>
+<blockquote>谨慎解释：这个案例不能简单证明“伯克利不存在性别歧视”。它说明单凭总体录取率无法直接定位歧视发生在哪里；还需分析院系、申请选择、资格条件和具体录取过程。原论文也讨论了个别院系差异及多重比较问题。</blockquote>
+<h2>二、悖论是怎么产生的？</h2>
+<p>关键不是算术错误，而是不同群体的占比不同。设想两家医院都接收轻症和重症患者。医院甲接收了大量重症患者，医院乙主要接收轻症患者。即使甲医院在轻症组和重症组里的治愈率都更高，它的总体治愈率仍可能更低，因为它承担了更高比例的重症病例。</p>
+<div class="math">总体成功率 = Σ（该组人数占比 × 该组成功率）</div>
+<p>当两组的构成比例差别很大时，权重变化就可能改变总体排序。</p>
+<p><strong>看到总体差异时，至少要问：</strong></p><ol><li>两组内部的结果是否也有差异？</li><li>两组进入各个子群体的比例是否相同？</li></ol>
+<h2>三、从统计关联走向因果推断：第三变量扮演什么角色？</h2>
+<p>例如，研究者比较两种治疗方案与患者康复率。病情严重程度可能同时影响医生选择哪种治疗方案，也影响康复概率。若重症患者更常接受治疗甲，那么甲的总体康复率可能偏低，即使在相同严重程度的患者中，甲的表现更好。</p>
+<figure class="figure"><img src="./assets/causal-structure.svg" alt="申请者特征、院系选择与录取结果之间的因果结构示意"><figcaption>第三变量可能影响处理选择与结果；但是否应调整它，取决于真实因果结构。</figcaption></figure>
+<p>这类变量可能是<strong>混杂因素（confounder）</strong>。在因果图中，它是处理变量与结果变量的共同原因。若不恰当地处理混杂因素，观察到的关联就可能偏离真实因果效应。</p>
+<p>但不是所有第三变量都应该控制：</p><ul><li><strong>混杂因素：</strong>在处理之前同时影响处理选择与结果，通常需要在设计或分析中处理。</li><li><strong>中介变量：</strong>位于处理影响结果的因果路径上。若想估计总效应，直接控制中介变量可能截断部分真实效应。</li><li><strong>碰撞变量（collider）：</strong>由两个变量共同导致。对它进行条件化可能人为打开原本关闭的关联路径，制造偏差。</li></ul>
+<p>因此，“多控制几个变量”不是严谨分析的同义词。控制哪些变量，必须先说明想估计什么因果效应，并理解变量之间的时间顺序和因果结构。</p>
+<h2>四、一个重要区分：描述问题与干预问题</h2>
+<p>观察性数据回答：“在已经发生的现实中，接受 A 的人和接受 B 的人，结果有什么差异？”因果问题问：“如果让同一目标人群接受 A，而不是 B，结果会怎样变化？”</p>
+<p>前者通常写作条件概率 <strong>P(Y | X)</strong>；后者可用干预记号 <strong>P(Y | do(X))</strong> 表示。</p>
+<p>治疗选择可能与年龄、病情、收入、医生判断等因素相关。因此，直接比较治疗组与对照组，并不能自动得出治疗本身造成了多少效果。</p>
+<p>随机对照试验通过随机分配处理，尽可能让已知和未知的基线因素在组间平衡；观察性研究则需要依赖明确的因果假设、合适的调整策略和敏感性分析。随机试验也并非万能：依从性、失访、外部效度和实施过程仍会影响结论。</p>
+<h2>五、如何判断该不该分组？</h2>
+<p>不要看到总体与分组结果不同，就机械地认为“分组结果更真实”。正确分析要依赖研究问题与因果结构。</p>
+<figure class="figure"><img src="./assets/causal-checklist.svg" alt="从观察到因果判断的四步检查动作"><figcaption>先定义估计目标，再判断变量角色，而不是先把能拿到的变量全部塞进模型。</figcaption></figure>
+<ol><li><strong>定义估计目标：</strong>比较总体差异、某类人群差异，还是某项干预的因果效应？</li><li><strong>寻找可能的共同原因：</strong>哪些变量既影响谁进入 A 组，也影响结果？</li><li><strong>画出变量关系与时间顺序：</strong>变量是在处理之前，还是处理之后产生？</li><li><strong>解释调整策略：</strong>为什么控制这个变量？控制后估计的是总效应还是直接效应？</li></ol>
+<p><strong>启发式反问：</strong>如果一家医院的总体治愈率低于另一家，但在轻症和重症患者中都更高，你会立即宣布它的医疗质量更好吗？</p>
+<p>先别急着回答。你还需要知道病例严重程度是否已经充分定义、患者是否可比、治疗选择是否受其他因素影响，以及两家医院的患者是否来自相同目标人群。</p>
+<h2>六、跨学科迁移：公平评估、产品实验与公共政策</h2>
+<h3>1. 公平评估</h3><p>招聘、贷款、教育录取等场景中，群体之间的总体差异可能受到岗位类型、申请渠道、资格分布和选择过程影响。只看总体通过率，既可能误报不公平，也可能掩盖真实的不公平。分组分析能揭示结构差异，但不能单独完成因果归因或公平判断。</p>
+<h3>2. 产品 A/B 测试</h3><p>假设产品 A 的总体转化率高于产品 B，但 A 组用户中老用户比例更高。老用户本来就更容易购买。此时总体差异可能部分来自用户构成，而非产品设计本身。随机分流、分层随机化和预先定义主要指标，可以降低误判风险。还应检查样本量、实验期间流量变化，以及是否在看到结果后才挑选有利分组。</p>
+<h3>3. 公共政策</h3><p>某地区政策实施后就业率上升，不等于政策必然导致就业改善。同期经济周期、人口迁移、行业结构变化都可能影响结果。需要构建可信的对照组，并说明识别因果效应所依赖的假设。</p>
+<h2>七、今天真正需要带走的三点</h2>
+<ul><li><strong>总体比例受构成影响：</strong>组内表现和群体占比共同决定总体结果。</li><li><strong>相关不等于因果：</strong>观察到的差异不自动等于干预造成的效果。</li><li><strong>控制变量需要因果依据：</strong>盲目加入更多变量，可能引入新的偏差。</li></ul>
+<p>从上一期的“局部指标不等于系统目标”，我们再往前走一步：<strong>统计数字本身可能完全正确，但如果比较对象的构成不同，解释仍然可能错误。</strong>更成熟的分析，不只是问“数字是多少”，还要问“这些数字是怎样生成的”。</p>
+<h2>八、今日理解检测</h2>
+<div class="questions">
+<h3>1. 某治疗方案在轻症和重症患者中的成功率都高于另一方案，但总体成功率却更低。最可能的统计原因是什么？</h3><ol type="A"><li>两个分组的数据必然有计算错误</li><li>两组患者的轻症、重症构成比例不同，汇总权重改变了总体比较</li><li>分组数据不能用于任何医学分析</li></ol>
+<h3>2. 研究者想估计某治疗方案对康复的总因果效应。一个变量是在治疗开始后、且位于治疗影响康复的路径上产生的中介变量。通常应如何处理？</h3><ol type="A"><li>不加区分地控制它，以消除所有偏差</li><li>只要能测量就必须控制</li><li>不应在估计总效应时机械控制中介变量，否则可能截断部分因果路径</li></ol>
+<h3>3. 观察性数据发现接受某治疗的人康复率更高。以下哪句话最严谨？</h3><ol type="A"><li>这证明治疗一定导致康复率提高</li><li>这说明样本中治疗与康复存在关联；要估计因果效应，还需处理混杂并说明识别假设</li><li>只要样本足够大，混杂因素就会自动消失</li></ol>
+</div>
+<h2>参考资料</h2>
+<ol>
+<li>Bickel, P. J., Hammel, E. A., &amp; O’Connell, J. W. (1975). <em>Sex Bias in Graduate Admissions: Data from Berkeley</em>. Science, 187(4175), 398–404. <a href="https://doi.org/10.1126/science.187.4175.398" target="_blank" rel="noopener">DOI</a> · <a href="https://faculty.ucmerced.edu/jvevea/classes/Spark/readings/Bickel-Berkeley.pdf" target="_blank" rel="noopener">论文 PDF</a></li>
+<li>Stanford Encyclopedia of Philosophy. (2026-06-06 substantive revision). <em>Simpson’s Paradox</em>. <a href="https://plato.stanford.edu/entries/paradox-simpson/" target="_blank" rel="noopener">专题条目</a></li>
+<li>Hernán, M. A., Clayton, D., &amp; Keiding, N. (2011). <em>The Simpson’s paradox unraveled</em>. International Journal of Epidemiology, 40(3), 780–785. <a href="https://doi.org/10.1093/ije/dyr041" target="_blank" rel="noopener">DOI</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/21454324/" target="_blank" rel="noopener">PubMed</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3147074/" target="_blank" rel="noopener">全文</a></li>
+<li>Bhadane, S., Mooij, J. M., Boeken, P., &amp; Zoeter, O. (2025). <em>Revisiting the Berkeley Admissions data: Statistical Tests for Causal Hypotheses</em>. Proceedings of UAI 2025, PMLR 286, 271–295. <a href="https://proceedings.mlr.press/v286/bhadane25a.html" target="_blank" rel="noopener">论文页面</a></li>
+</ol>
+<blockquote>说明：伯克利案例中的总体录取率与院系分组结论来自 Bickel 等人的原始研究及后续权威综述。医院与产品实验情境为解释统计机制而构造的教学例子，不代表真实医院或企业数据。</blockquote>
+<p class="meta">本期 Markdown 备份：<a href="https://github.com/xuezhe22089/daily-cognitive-expansion/blob/main/articles/2026-12-26-04-simpsons-paradox-causal-inference.md" target="_blank" rel="noopener">articles/2026-12-26-04-simpsons-paradox-causal-inference.md</a></p>
+</article></main>
+<footer><div class="wrap">公开存档仅包含文章、参考资料、配图及理解题，不包含私人答题与学习反馈。</div></footer>
+</body></html>
